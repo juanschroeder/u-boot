@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0+
+/dts-v1/;
+#include "cvwsoc-spl.dtsi"
+
+&peripheral_clk { clock-frequency = <100000000>; };
+&{/cpus} { timebase-frequency = <40000000>; };

@@ -17,6 +17,57 @@ config SPL_TEXT_BASE
 
 config BOARD_SPECIFIC_OPTIONS # dummy
 	def_bool y
-	select GENERIC_RISCV
+	select GENERIC_RISCV if !CVWSOC_SPL
+	select SUPPORT_SPL
+
+config CVWSOC_SPL
+	bool "CVWSoC Boot ROM SPL"
+	depends on SPL && SPL_XIP
+	help
+	  Run the RV32 or RV64 SPL as CVWSoC Boot ROM.
+
+config CVWSOC_SPL_LITEDRAM
+	bool "Initialize the board's LiteDRAM controller"
+	depends on CVWSOC_SPL
+	help
+	  Enable for boards using the existing CVWSoC LiteDRAM library and
+	  supply its generated software headers when building SPL.
+
+config CVWSOC_SPL_UART_BASE
+	hex "Early UART register address"
+	depends on CVWSOC_SPL
+	default 0x10000000
+
+config CVWSOC_SPL_TIMER_COUNTER
+	hex "CLINT mtime low-word register address"
+	depends on CVWSOC_SPL
+	default 0x0200bff8
+
+config CVWSOC_SPL_DTB_LOAD_ADDR
+	hex "SPL device tree load address"
+	depends on CVWSOC_SPL
+	default 0x87000000
+
+choice
+	prompt "CVWSoC SPL boot medium"
+	depends on CVWSOC_SPL
+	optional
+
+config CVWSOC_SPL_NET
+	bool "CVWSoC SPL raw network download"
+	depends on CVWSOC_SPL && SPL_ETH && SPL_ENV_SUPPORT
+	depends on SPL_DM && SPL_OF_CONTROL && SPL_LMB
+	help
+	  Use standard Ethernet and DHCP/TFTP to load a device tree, OpenSBI
+	  and Linux into external RAM, then run OpenSBI.
+
+config CVWSOC_SPL_SD
+	bool "CVWSoC SPL SD card boot"
+	depends on CVWSOC_SPL && MMC
+	depends on SPL_DM && SPL_OF_CONTROL
+	help
+	  Boot from an SD card using the standard MMC interface.
+
+endchoice
 
 endif

@@ -1159,7 +1159,7 @@ config SPL_NET
 
 config SPL_NET_LOAD
 	bool "Support generic SPL network image loaders"
-	depends on SPL_NET
+	depends on SPL && SPL_NET
 	default y
 	help
 	  Register the standard SPL Ethernet and USB Ethernet image loaders.
