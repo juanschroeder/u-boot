@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: GPL-2.0+
+/ {
+	#address-cells = <2>;
+	#size-cells = <2>;
+	compatible = "openhwgroup,cvwsoc";
+	model = "CVWSoC SPL";
+
+	cpus {
+		bootph-pre-ram;
+	};
+
+	chosen {
+		stdout-path = "/soc/uart@10000000";
+	};
+
+	peripheral_clk: peripheral-clock {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		bootph-pre-ram;
+	};
+
+	sdhci_clk: sdhci-clock {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0>;
+		clocks = <&peripheral_clk>;
+		clock-div = <4>;
+		clock-mult = <1>;
+	};
+
+	soc {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		compatible = "simple-bus";
+		ranges;
+
+		uart@10000000 {
+			compatible = "ns16550a";
+			reg = <0 0x10000000 0 0x100>;
+			clocks = <&peripheral_clk>;
+			reg-shift = <0>;
+			reg-io-width = <1>;
+			bootph-pre-ram;
+		};
+
+		clint@2000000 {
+			compatible = "riscv,clint0";
+			reg = <0 0x02000000 0 0x10000>;
+		};
+
+		sdhci: mmc@10090000 {
+			compatible = "nuvoton,npcm750-sdhci";
+			reg = <0 0x10090000 0 0x2000>;
+			bus-width = <4>;
+			clocks = <&sdhci_clk>;
+			max-frequency = <10000000>;
+			disable-wp;
+			no-1-8-v;
+			status = "disabled";
+		};
+
+		eth0: ethernet@100d3000 {
+			compatible = "litex,liteeth";
+			reg = <0 0x100d3000 0 0x100>,
+			      <0 0x100d2800 0 0x100>,
+			      <0 0x100d0000 0 0x2000>;
+			reg-names = "mac", "mdio", "buffer";
+			litex,rx-slots = <2>;
+			litex,tx-slots = <2>;
+			litex,slot-size = <0x800>;
+			status = "disabled";
+		};
+	};
+};

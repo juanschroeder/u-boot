@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: GPL-2.0+
+&sdhci_clk { bootph-pre-ram; };
+&sdhci { status = "okay"; bootph-pre-ram; };

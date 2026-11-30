@@ -21,7 +21,11 @@ obj-$(CONFIG_$(PHASE_)NAND_SUPPORT) += spl_nand.o
 obj-$(CONFIG_$(PHASE_)ONENAND_SUPPORT) += spl_onenand.o
 endif
 obj-$(CONFIG_$(PHASE_)UBI) += spl_ubi.o
+ifeq ($(PHASE_),SPL_)
+obj-$(CONFIG_SPL_NET_LOAD) += spl_net.o
+else
 obj-$(CONFIG_$(PHASE_)NET) += spl_net.o
+endif
 obj-$(CONFIG_$(PHASE_)MMC) += spl_mmc.o
 obj-$(CONFIG_$(PHASE_)ATF) += spl_atf.o
 obj-$(CONFIG_$(PHASE_)OPTEE_IMAGE) += spl_optee.o

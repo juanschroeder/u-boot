@@ -1157,6 +1157,15 @@ config SPL_NET
 	  the network stack uses a number of environment variables. See also
 	  SPL_ETH.
 
+config SPL_NET_LOAD
+	bool "Support generic SPL network image loaders"
+	depends on SPL && SPL_NET
+	default y
+	help
+	  Register the standard SPL Ethernet and USB Ethernet image loaders.
+	  Disable this when board initialization uses the network stack directly
+	  without loading and handing off to another boot image.
+
 config SPL_NET_VCI_STRING
 	string "BOOTP Vendor Class Identifier string sent by SPL"
 	depends on SPL_NET
