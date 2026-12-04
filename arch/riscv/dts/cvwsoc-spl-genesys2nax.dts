@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0+
+/dts-v1/;
+#include "cvwsoc-spl.dtsi"
+
+&peripheral_clk { clock-frequency = <100000000>; };
+// CPU clock: 90 MHz requested, 90.909091 MHz achieved by the MMCM.
+&{/cpus} { timebase-frequency = <90909091>; };
