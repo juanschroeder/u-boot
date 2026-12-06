@@ -3,5 +3,4 @@
 #include "cvwsoc-spl.dtsi"
 
 &peripheral_clk { clock-frequency = <100000000>; };
-// CPU clock: 90 MHz requested, 90.909091 MHz achieved by the MMCM.
-&{/cpus} { timebase-frequency = <90909091>; };
+&{/cpus} { timebase-frequency = <120000000>; };
