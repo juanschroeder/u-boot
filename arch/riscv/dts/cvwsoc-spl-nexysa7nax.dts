@@ -3,4 +3,4 @@
 #include "cvwsoc-spl.dtsi"
 
 &peripheral_clk { clock-frequency = <60000000>; };
-&{/cpus} { timebase-frequency = <80000000>; };
+&{/cpus} { timebase-frequency = <100000000>; };
