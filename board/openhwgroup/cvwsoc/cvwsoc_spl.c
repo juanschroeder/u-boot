@@ -3,6 +3,7 @@
 #include <hang.h>
 #include <fdtdec.h>
 #include <asm/global_data.h>
+#include <asm/io.h>
 #include <init.h>
 #include <linux/string.h>
 #include <lmb.h>
@@ -87,6 +88,27 @@ int cvwsoc_spl_init_regions(void)
 	return 0;
 }
 
+/* The embedded SPL DT describes the harts physically present on this board. */
+static void cvwsoc_spl_release_harts(void)
+{
+	int cpus = fdt_path_offset(gd->fdt_blob, "/cpus");
+	int node;
+	ulong clint = CVWSOC_CLINT_BASE;
+
+	/* Publish the loaded OpenSBI image and DTB before sending any wakeup. */
+	asm volatile("fence iorw, iorw" ::: "memory");
+	fdt_for_each_subnode(node, gd->fdt_blob, cpus) {
+		const char *type = fdt_getprop(gd->fdt_blob, node, "device_type", NULL);
+		int hart;
+
+		if (!type || strcmp(type, "cpu"))
+			continue;
+		hart = fdtdec_get_int(gd->fdt_blob, node, "reg", -1);
+		if (hart > 0)
+			writel(1, (void __iomem *)(clint + 4UL * hart));
+	}
+}
+
 void __noreturn cvwsoc_spl_jump(void)
 {
 	typedef void (*opensbi_entry_t)(ulong hartid, void *fdt);
@@ -95,6 +117,7 @@ void __noreturn cvwsoc_spl_jump(void)
 	printf("Jumping to OpenSBI at 0x%08lx\n", CVWSOC_OPENSBI_LOAD_ADDR);
 	/* Make freshly loaded instructions visible before transferring control. */
 	asm volatile("fence.i" ::: "memory");
+	cvwsoc_spl_release_harts();
 	entry(0, (void *)CVWSOC_DTB_LOAD_ADDR);
 
 	puts("Failure jumping to OpenSBI. STOPPING.\n");

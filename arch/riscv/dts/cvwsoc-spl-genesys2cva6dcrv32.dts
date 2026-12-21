@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0+
+/dts-v1/;
+#include "cvwsoc-spl-cva6dc.dtsi"
+
+&{/cpus} {
+	timebase-frequency = <75000000>;
+};

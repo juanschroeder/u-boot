@@ -43,6 +43,13 @@ _start:
 	csrr	a0, CSR_MHARTID
 #endif
 
+#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_CVWSOC_SPL)
+	/* Park secondaries before stack, global-data or writable SPL state. */
+	beqz	a0, 1f
+	tail	cvwsoc_spl_secondary_wait
+1:
+#endif
+
 	/*
 	 * Save hart id and dtb pointer. The thread pointer register is not
 	 * modified by C code. It is used by secondary_hart_loop.

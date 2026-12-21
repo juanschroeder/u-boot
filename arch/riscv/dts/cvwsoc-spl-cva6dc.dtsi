@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-2.0+
+#include "cvwsoc-spl.dtsi"
+
+&peripheral_clk {
+	clock-frequency = <100000000>;
+};
+
+&{/cpus} {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	cpu@0 {
+		device_type = "cpu";
+		compatible = "riscv";
+		reg = <0>;
+		status = "okay";
+		bootph-pre-ram;
+	};
+
+	cpu@1 {
+		device_type = "cpu";
+		compatible = "riscv";
+		reg = <1>;
+		status = "okay";
+		bootph-pre-ram;
+	};
+};
